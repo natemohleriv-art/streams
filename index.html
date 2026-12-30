@@ -10,8 +10,8 @@
       content="Walk through STREAMS, a fabric and light installation by Nate Mohler. Two suspended ribbons carry moving images from four overhead projectors."
     />
     <link rel="icon" href="./nate-mohler.png" />
-    <script type="module" crossorigin src="./assets/index-CH4OnAW7.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B8EmDL-C.css">
+    <script type="module" crossorigin src="./assets/index-DTVlYlMJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-3hHcFUub.css">
   </head>
   <body>
     <canvas
@@ -94,7 +94,12 @@
         ><kbd>S</kbd><kbd>D</kbd> Move
       </div>
       <div class="player glass">
-        <button data-panel="library" class="library">
+        <button
+          data-panel="library"
+          class="library"
+          title="Choose a video clip or generative loop"
+          aria-controls="library"
+        >
           <div id="cover" class="cover art0"></div>
           <div class="track">
             <strong id="name">Afterglow</strong><small id="meta">Generative loop</small>
@@ -124,7 +129,7 @@
       </div>
     </footer>
     <section class="glass" id="library" hidden>
-      <h2>Media</h2>
+      <h2>Media library</h2>
       <div id="sources"></div>
       <button class="wide" id="add"><i data-i="plus"></i>Upload media</button>
     </section>
