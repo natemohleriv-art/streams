@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0d11" />
+    <title>STREAMS — Installation preview</title>
+    <link rel="icon" href="./mark.svg" />
+    <script type="module" crossorigin src="./assets/index-9ZcGeTyc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BHIgpMHI.css">
+  </head>
+  <body>
+    <canvas
+      id="venue"
+      aria-label="Interactive 3D walkthrough of STREAMS at WYP Studios"
+      tabindex="0"
+    ></canvas>
+    <div class="fade"></div>
+    <header>
+      <div class="brand"><img src="./mark.svg" alt="" />STREAMS</div>
+      <nav class="glass" aria-label="Navigation">
+        <button data-view="walk"><i data-i="walk"></i>Walk</button>
+        <button data-view="orbit"><i data-i="orbit"></i>Orbit</button>
+        <button data-view="top"><i data-i="top"></i>Top view</button>
+      </nav>
+      <div class="actions">
+        <button
+          class="circle"
+          id="help"
+          title="Controls and shortcuts"
+          aria-label="Controls and shortcuts"
+        >
+          <i data-i="help"></i>
+        </button>
+        <button class="circle" id="expand" title="Fullscreen (F)" aria-label="Fullscreen">
+          <i data-i="expand"></i>
+        </button>
+        <button id="upload"><i data-i="upload"></i>Upload media</button>
+      </div>
+    </header>
+    <input type="file" accept="video/*,image/png,image/jpeg,image/webp" id="file" hidden />
+    <aside id="tools" class="glass">
+      <button data-panel="views" title="Camera views" aria-label="Camera views">
+        <i data-i="camera"></i>
+      </button>
+      <button data-panel="display" title="Display modes" aria-label="Display modes">
+        <i data-i="layers"></i>
+      </button>
+      <button data-panel="settings" title="Scene settings" aria-label="Scene settings">
+        <i data-i="sliders"></i>
+      </button>
+      <span></span>
+      <button id="capture" title="Save a screenshot" aria-label="Save a screenshot">
+        <i data-i="shot"></i>
+      </button>
+    </aside>
+    <div id="touch">
+      <button data-key="KeyW" aria-label="Walk forward"><i data-i="up"></i></button
+      ><button data-key="KeyS" aria-label="Walk back"><i data-i="down"></i></button>
+    </div>
+    <footer>
+      <div id="hint">
+        <i data-i="mouse"></i>Drag to look<span></span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd
+        ><kbd>D</kbd> Move
+      </div>
+      <div class="player glass">
+        <button data-panel="library" class="library">
+          <div id="cover" class="cover art0"></div>
+          <div class="track">
+            <strong id="name">Afterglow</strong><small id="meta">Generative loop</small>
+          </div>
+          <i data-i="chev"></i>
+        </button>
+        <span class="split"></span>
+        <button id="play" aria-label="Pause" title="Play / pause (Space)"><i data-i="pause"></i></button>
+        <div class="timeline">
+          <time id="now">00:00</time
+          ><input
+            type="range"
+            id="seek"
+            aria-label="Playback position"
+            value="0"
+            min="0"
+            max="60"
+            step=".01"
+          /><time id="total">01:00</time>
+        </div>
+        <button class="icon" id="loop" title="Loop" aria-label="Loop" aria-pressed="true">
+          <i data-i="loop"></i>
+        </button>
+        <button class="icon" id="sound" title="Toggle audio" aria-label="Toggle audio" hidden>
+          <i data-i="mute"></i>
+        </button>
+      </div>
+    </footer>
+    <section class="glass" id="library" hidden>
+      <h2>Media</h2>
+      <div id="sources"></div>
+      <button class="wide" id="add"><i data-i="plus"></i>Upload media</button>
+    </section>
+    <section class="glass" id="display" hidden>
+      <h2>Display mode</h2>
+      <button data-mode="0"><i data-i="image"></i>Artwork</button>
+      <button data-mode="1"><i data-i="grid"></i>Pixel map</button>
+      <button data-mode="2"><i data-i="cloth"></i>White fabric</button>
+      <button data-mode="3"><i data-i="beam"></i>Projection preview</button>
+      <button data-mode="4"><i data-i="layers"></i>Lens coverage</button>
+      <div id="lenses" hidden>
+        <div class="divider"></div>
+        <small>Overhead projectors</small>
+        <div class="row" id="beams"></div>
+        <p>Estimated from the four fixed lens maps. Dark fabric receives no direct hit.</p>
+      </div>
+    </section>
+    <section class="glass" id="views" hidden>
+      <h2>Camera views</h2>
+      <button data-place="Entrance">Entrance</button>
+      <button data-place="Aisle">Center aisle</button>
+      <button data-place="Across">Side elevation</button>
+      <button data-place="Reverse">Reverse angle</button>
+    </section>
+    <section class="glass" id="settings" hidden>
+      <h2>Scene settings</h2>
+      <small>Lighting</small>
+      <div class="row" id="lighting">
+        <button data-day="0" aria-pressed="true">Exhibition</button
+        ><button data-day="1">Daylight</button>
+      </div>
+      <label id="mapping" hidden
+        >Media layout<select id="layout">
+          <option value="tile">Repeat across fabric</option>
+          <option value="single">One continuous strip</option>
+          <option value="UHD">Six rows · UHD</option>
+          <option value="Full">Six rows · Full</option>
+          <option value="double">Two separate strips</option>
+        </select></label
+      >
+      <div id="tuning"></div>
+      <div class="row">
+        <button id="horizontal">Flip horizontal</button><button id="vertical">Flip vertical</button>
+      </div>
+      <button class="wide" id="reset"><i data-i="reset"></i>Reset adjustments</button>
+    </section>
+    <dialog id="guide" class="glass">
+      <button class="close" aria-label="Close"><i data-i="close"></i></button>
+      <small>STREAMS &nbsp; / &nbsp; WYP STUDIOS</small>
+      <h1>Explore the installation</h1>
+      <p>
+        Click or tap an unobstructed patch of floor to walk there. Switch to Orbit and Top view to see
+        how the ribbons connect.
+      </p>
+      <dl>
+        <dt>Look around</dt>
+        <dd>Drag</dd>
+        <dt>Move</dt>
+        <dd>W A S D &nbsp; or &nbsp; ↑ ← ↓ →</dd>
+        <dt>Zoom</dt>
+        <dd>Scroll or pinch</dd>
+        <dt>Play / pause</dt>
+        <dd>Space</dd>
+        <dt>Pixel map / artwork</dt>
+        <dd>G</dd>
+        <dt>Hide controls</dt>
+        <dd>H</dd>
+        <dt>Fullscreen</dt>
+        <dd>F</dd>
+      </dl>
+      <h3>Try your own work</h3>
+      <p>
+        Drop an image or video onto the scene. Files stay on this device for this session. Open Scene
+        settings to change the layout. A 3840 × 2160 or 4608 × 2592 source defaults to the six-row
+        template. Choose Repeat for ordinary widescreen footage.
+      </p>
+      <a href="./grid.png" download="STREAMS_Full_Test.png">Download the 4608 × 2592 pixel map ↓</a>
+    </dialog>
+    <div id="message" role="status" hidden></div>
+    <div id="drop" hidden>Drop an image or video to preview</div>
+    <div id="loading">Loading STREAMS…</div>
+  </body>
+</html>
