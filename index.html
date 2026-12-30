@@ -4,10 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#0c0d11" />
-    <title>STREAMS — Installation preview</title>
-    <link rel="icon" href="./mark.svg" />
-    <script type="module" crossorigin src="./assets/index-9ZcGeTyc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BHIgpMHI.css">
+    <title>STREAMS — Nate Mohler, 2027</title>
+    <meta
+      name="description"
+      content="Walk through STREAMS, a fabric and light installation by Nate Mohler. Two suspended ribbons carry moving images from four overhead projectors."
+    />
+    <link rel="icon" href="./nate-mohler.png" />
+    <script type="module" crossorigin src="./assets/index-CH4OnAW7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B8EmDL-C.css">
   </head>
   <body>
     <canvas
@@ -17,7 +21,17 @@
     ></canvas>
     <div class="fade"></div>
     <header>
-      <div class="brand"><img src="./mark.svg" alt="" />STREAMS</div>
+      <button
+        class="brand"
+        data-panel="about"
+        aria-controls="about"
+        aria-expanded="false"
+        title="About the installation"
+      >
+        <img src="./nate-mohler.png" alt="" />
+        <span>STREAMS<small>Nate Mohler &nbsp;·&nbsp; 2027</small></span>
+        <i data-i="down"></i>
+      </button>
       <nav class="glass" aria-label="Navigation">
         <button data-view="walk"><i data-i="walk"></i>Walk</button>
         <button data-view="orbit"><i data-i="orbit"></i>Orbit</button>
@@ -38,6 +52,19 @@
         <button id="upload"><i data-i="upload"></i>Upload media</button>
       </div>
     </header>
+    <section class="glass" id="about" hidden>
+      <button class="close" aria-label="Close description"><i data-i="close"></i></button>
+      <h2>About the installation</h2>
+      <p>
+        Two ribbons of translucent fabric curl through the room, dipping toward the floor and rising
+        above eye level. Four overhead projectors send moving images along their folds.
+      </p>
+      <p>
+        As you walk, the same image slips in and out of view. Look through one spiral and you’ll see the
+        light on the next.
+      </p>
+      <a href="https://natemohler.com/" target="_blank" rel="noopener noreferrer">Nate Mohler ↗</a>
+    </section>
     <input type="file" accept="video/*,image/png,image/jpeg,image/webp" id="file" hidden />
     <aside id="tools" class="glass">
       <button data-panel="views" title="Camera views" aria-label="Camera views">
@@ -45,6 +72,9 @@
       </button>
       <button data-panel="display" title="Display modes" aria-label="Display modes">
         <i data-i="layers"></i>
+      </button>
+      <button id="grid" title="Pixel map (G)" aria-label="Pixel map" aria-pressed="false">
+        <i data-i="grid"></i>
       </button>
       <button data-panel="settings" title="Scene settings" aria-label="Scene settings">
         <i data-i="sliders"></i>
@@ -60,8 +90,8 @@
     </div>
     <footer>
       <div id="hint">
-        <i data-i="mouse"></i>Drag to look<span></span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd
-        ><kbd>D</kbd> Move
+        <i data-i="mouse"></i>Click to look · Click floor to walk<span></span><kbd>W</kbd><kbd>A</kbd
+        ><kbd>S</kbd><kbd>D</kbd> Move
       </div>
       <div class="player glass">
         <button data-panel="library" class="library">
@@ -114,6 +144,7 @@
     </section>
     <section class="glass" id="views" hidden>
       <h2>Camera views</h2>
+      <button data-place="Bar">Bar</button>
       <button data-place="Entrance">Entrance</button>
       <button data-place="Aisle">Center aisle</button>
       <button data-place="Across">Side elevation</button>
@@ -121,6 +152,7 @@
     </section>
     <section class="glass" id="settings" hidden>
       <h2>Scene settings</h2>
+      <button id="show-grid" aria-pressed="false"><i data-i="grid"></i>Show pixel map</button>
       <small>Lighting</small>
       <div class="row" id="lighting">
         <button data-day="0" aria-pressed="true">Exhibition</button
@@ -151,7 +183,9 @@
       </p>
       <dl>
         <dt>Look around</dt>
-        <dd>Drag</dd>
+        <dd>Drag or click the fabric</dd>
+        <dt>Release mouse</dt>
+        <dd>Click again or Esc</dd>
         <dt>Move</dt>
         <dd>W A S D &nbsp; or &nbsp; ↑ ← ↓ →</dd>
         <dt>Zoom</dt>
