@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#101113" />
     <title>Shader Studio — STREAMS</title>
     <link rel="icon" href="./nate-mohler.png" />
-    <script type="module" crossorigin src="./assets/studio-koVN59il.js"></script>
+    <script type="module" crossorigin src="./assets/studio-BGgjDpnW.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/layouts-CfA8ebaJ.js">
-    <link rel="stylesheet" crossorigin href="./assets/studio-BVz9TJrs.css">
+    <link rel="stylesheet" crossorigin href="./assets/studio-DrjJuod0.css">
   </head>
   <body>
     <header>
@@ -116,6 +116,22 @@
         <div class="switch" id="tabs">
           <button data-tab="Fields">Fields</button><button data-tab="Color">Color</button
           ><button data-tab="Motion">Motion</button><button data-tab="Input">Input</button>
+          <button data-tab="Audio">Audio</button>
+        </div>
+        <div id="audioPanel" hidden>
+          <div class="row" id="soundbar">
+            <button id="addAudio" class="border">+ Add audio</button>
+            <button id="demoAudio">Try stems</button>
+          </div>
+          <input
+            type="file"
+            id="audioFiles"
+            accept="audio/*,.wav,.flac,.m4a,.mp3,.ogg"
+            multiple
+            hidden
+          />
+          <div id="layers"></div>
+          <p id="audioHint"></p>
         </div>
         <div id="controls"></div>
         <div id="inputPanel" hidden>
@@ -145,7 +161,8 @@
       <label>Name<input id="saveName" maxlength="40" autocomplete="off" /></label>
       <p>
         Save a new version in this browser or download a portable JSON file. Reference images are
-        included. A live camera is saved as a still.
+        included. A live camera is saved as a still. Audio settings are saved. Relink your audio files
+        after reopening.
       </p>
       <div class="row">
         <button id="download" class="border">Download JSON</button
@@ -195,6 +212,12 @@
         </select></label
       >
       <video id="monitor" hidden muted playsinline></video>
+      <label id="soundtrackLabel" hidden
+        >Audio layers<select id="soundtrack">
+          <option value="silent">Reactive visuals only</option>
+          <option value="mix">Include stereo mix</option>
+        </select></label
+      >
       <p id="spec"></p>
       <p id="exportNote">
         Renders one complete loop from frame zero with no interface. Live camera input is held still.
