@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#101113" />
     <title>Shader Studio — STREAMS</title>
     <link rel="icon" href="./nate-mohler.png" />
-    <script type="module" crossorigin src="./assets/studio-BYj1ZPE5.js"></script>
+    <script type="module" crossorigin src="./assets/studio-CLyitnOa.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/layouts-CfA8ebaJ.js">
-    <link rel="stylesheet" crossorigin href="./assets/studio-Ivs5y8pD.css">
+    <link rel="stylesheet" crossorigin href="./assets/studio-BSr3TQwU.css">
   </head>
   <body>
     <header>
@@ -106,16 +106,24 @@
         <div class="row title">
           <h2 id="name"></h2>
           <span class="spacer"></span>
-          <button id="dice" title="Create a variation" aria-label="Create a variation">
-            <i data-icon="dice"></i>
-          </button>
           <button id="reset" title="Restore selected preset" aria-label="Restore selected preset">
             <i data-icon="reset"></i>
           </button>
         </div>
+        <div class="row randomizer">
+          <button id="dice"><i data-icon="dice"></i>Randomize</button>
+          <select id="scope" aria-label="Randomize scope">
+            <option value="patch">Synth patch</option>
+            <option value="variation">Variation</option>
+            <option value="fx">Effects only</option>
+            <option value="colors">Colors only</option>
+            <option value="motion">Motion only</option>
+          </select>
+        </div>
         <div class="switch" id="tabs">
-          <button data-tab="Fields">Fields</button><button data-tab="Color">Color</button
-          ><button data-tab="Motion">Motion</button><button data-tab="Input">Input</button>
+          <button data-tab="Fields">Fields</button><button data-tab="Synth">Synth</button
+          ><button data-tab="Color">Color</button><button data-tab="Motion">Motion</button
+          ><button data-tab="Input">Input</button>
           <button data-tab="Audio">Audio</button>
         </div>
         <div id="audioPanel" hidden>
