@@ -10,8 +10,14 @@
       content="Walk through STREAMS, a fabric and light installation by Nate Mohler. Two suspended ribbons carry moving images from four overhead projectors."
     />
     <link rel="icon" href="./nate-mohler.png" />
-    <script type="module" crossorigin src="./assets/index-CkdLuFz7.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BUmp7WC2.css">
+    <script type="module" crossorigin src="./assets/index-BDWgBXV_.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/layouts-CfA8ebaJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/three.core-DS1wKJnw.js">
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="./assets/three.module-ijVzStsu.js">
+    <link rel="modulepreload" crossorigin href="./assets/scene-C7kflbK7.js">
+    <link rel="modulepreload" crossorigin href="./assets/nav-Bh8XzgZs.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BJ1oR7_B.css">
   </head>
   <body>
     <canvas
@@ -38,6 +44,9 @@
         <button data-view="top"><i data-i="top"></i>Top view</button>
       </nav>
       <div class="actions">
+        <a class="studioLink glass" href="./studio.html" title="Shader Studio" aria-label="Shader Studio"
+          ><i data-i="studio"></i><span>Shader Studio</span></a
+        >
         <button
           class="circle"
           id="help"
@@ -49,7 +58,9 @@
         <button class="circle" id="expand" title="Fullscreen (F)" aria-label="Fullscreen">
           <i data-i="expand"></i>
         </button>
-        <button id="upload"><i data-i="upload"></i>Upload media</button>
+        <button id="upload" title="Upload media" aria-label="Upload media">
+          <i data-i="upload"></i>Upload media
+        </button>
       </div>
     </header>
     <section class="glass" id="about" hidden>

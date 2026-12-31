@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101113" />
+    <title>Shader Studio — STREAMS</title>
+    <link rel="icon" href="./nate-mohler.png" />
+    <script type="module" crossorigin src="./assets/studio-koVN59il.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/layouts-CfA8ebaJ.js">
+    <link rel="stylesheet" crossorigin href="./assets/studio-BVz9TJrs.css">
+  </head>
+  <body>
+    <header>
+      <a href="./" class="brand" title="Return to STREAMS"
+        ><img src="./nate-mohler.png" alt="" />STREAMS</a
+      ><span class="slash">/</span>
+      <h1>Shader Studio</h1>
+      <span class="spacer"></span
+      ><a href="./" class="button" id="back"><i data-icon="back"></i>Walkthrough</a>
+      <button id="undo" title="Undo" aria-label="Undo"><i data-icon="undo"></i></button>
+      <button id="save"><i data-icon="save"></i>Save</button>
+      <button id="export" class="primary"><i data-icon="down"></i>Export</button>
+    </header>
+    <main>
+      <aside>
+        <div class="row cap">
+          Library<span class="spacer"></span
+          ><button id="open" title="Open a shader file" aria-label="Open a shader file">
+            <i data-icon="open"></i></button
+          ><input hidden id="json" type="file" accept=".json" />
+        </div>
+        <div id="library"></div>
+      </aside>
+      <article>
+        <div class="row viewbar">
+          <div class="switch" id="views">
+            <button data-mode="detail" aria-pressed="true"><i data-icon="detail"></i>Detail</button>
+            <button data-mode="map"><i data-icon="map"></i>Pixel map</button>
+            <button data-mode="venue"><i data-icon="box"></i>Installation</button>
+          </div>
+          <span class="spacer"></span>
+          <button id="full" title="Full screen" aria-label="Full screen">
+            <i data-icon="full"></i>
+          </button>
+        </div>
+        <div id="stage">
+          <canvas id="art"></canvas><canvas id="venue" hidden></canvas>
+          <div id="status" role="status">Starting WebGPU…</div>
+          <div id="angles" hidden>
+            <select id="angle" aria-label="Installation camera">
+              <option>Entrance</option>
+              <option>Orbit</option>
+              <option>Across</option>
+              <option>Aisle</option>
+              <option>Reverse</option>
+              <option>Bar</option>
+              <option>Top</option></select
+            ><button id="projection" aria-pressed="false">Projection</button>
+          </div>
+        </div>
+        <div class="row meta">
+          <span id="modeInfo"></span><span class="spacer"></span><span id="gpu">WebGPU</span>
+        </div>
+        <div class="ribbon">
+          <div class="row cap">Ribbon <span class="spacer"></span><span id="position"></span></div>
+          <div id="strip" title="Drag along the ribbon to inspect a section">
+            <canvas id="mini"></canvas>
+            <div id="marker"></div>
+            <input
+              id="pan"
+              type="range"
+              min="0"
+              max="1"
+              step=".0001"
+              value=".5"
+              aria-label="Detail position"
+            />
+          </div>
+        </div>
+        <div class="row transport">
+          <button id="play" class="primary" title="Play or pause (Space)" aria-label="Play or pause">
+            <i data-icon="pause"></i>
+          </button>
+          <button id="restart" title="Rewind" aria-label="Rewind"><i data-icon="reset"></i></button>
+          <span id="time"></span>
+          <div class="timeline">
+            <input aria-label="Timeline" type="range" min="0" max="1" step=".0001" value="0" id="seek" />
+            <div id="keys"></div>
+          </div>
+          <label title="Loop length in seconds"
+            ><i data-icon="loop"></i
+            ><input
+              id="duration"
+              type="number"
+              min="1"
+              max="300"
+              step="1"
+              value="20"
+              aria-label="Loop duration in seconds"
+            />s</label
+          >
+        </div>
+      </article>
+      <section>
+        <div class="row title">
+          <h2 id="name"></h2>
+          <span class="spacer"></span>
+          <button id="dice" title="Create a variation" aria-label="Create a variation">
+            <i data-icon="dice"></i>
+          </button>
+          <button id="reset" title="Restore selected preset" aria-label="Restore selected preset">
+            <i data-icon="reset"></i>
+          </button>
+        </div>
+        <div class="switch" id="tabs">
+          <button data-tab="Fields">Fields</button><button data-tab="Color">Color</button
+          ><button data-tab="Motion">Motion</button><button data-tab="Input">Input</button>
+        </div>
+        <div id="controls"></div>
+        <div id="inputPanel" hidden>
+          <div class="row cap">Reference source</div>
+          <canvas id="source" width="480" height="270"></canvas>
+          <div class="row">
+            <button class="border" id="image"><i data-icon="image"></i>Image</button
+            ><button class="border" id="cam"><i data-icon="cam"></i>Webcam</button>
+          </div>
+          <input hidden type="file" id="picture" accept="image/png,image/webp,image/jpeg" />
+          <div class="row">
+            <button id="clear">Clear input</button><button id="freeze">Freeze camera</button>
+          </div>
+          <p id="privacy">
+            Images and camera stay on this device. Export with a frozen frame or record a camera take
+            during export.
+          </p>
+          <div id="inputControls"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="saveDialog">
+      <div class="row">
+        <h2>Save shader</h2>
+        <span class="spacer"></span><button data-close aria-label="Close"><i data-icon="x"></i></button>
+      </div>
+      <label>Name<input id="saveName" maxlength="40" autocomplete="off" /></label>
+      <p>
+        Save a new version in this browser or download a portable JSON file. Reference images are
+        included. A live camera is saved as a still.
+      </p>
+      <div class="row">
+        <button id="download" class="border">Download JSON</button
+        ><button class="primary" id="localSave">Save to library</button>
+      </div>
+    </dialog>
+    <dialog id="exportDialog">
+      <div class="row">
+        <h2>Export pixel map</h2>
+        <span class="spacer"></span><button data-close aria-label="Close"><i data-icon="x"></i></button>
+      </div>
+      <label
+        >16:9 master<select id="resolution">
+          <option value="UHD">UHD · 3840 × 2160</option>
+          <option value="Full">Full · 4608 × 2592</option>
+        </select></label
+      >
+      <div class="row">
+        <label
+          >Format<select id="codec">
+            <option value="avc">MP4 · H.264</option>
+            <option value="vp9">WebM · VP9</option>
+            <option value="png">PNG · Still</option>
+          </select></label
+        >
+        <label
+          >Frame rate<select id="fps">
+            <option>24</option>
+            <option>25</option>
+            <option selected>30</option>
+            <option>50</option>
+            <option>60</option>
+          </select></label
+        >
+      </div>
+      <label
+        >Bitrate<select id="bitrate">
+          <option value="20">20 Mbps · Preview</option>
+          <option value="60" selected>60 Mbps · High</option>
+          <option value="120">120 Mbps · Master</option>
+        </select></label
+      >
+      <label id="takeLabel" hidden
+        >Webcam<select id="take">
+          <option value="freeze">Freeze current frame</option>
+          <option value="record">Record a moving take</option>
+        </select></label
+      >
+      <video id="monitor" hidden muted playsinline></video>
+      <p id="spec"></p>
+      <p id="exportNote">
+        Renders one complete loop from frame zero with no interface. Live camera input is held still.
+        Keep this tab open.
+      </p>
+      <progress hidden max="1" value="0"></progress>
+      <p id="report" role="status"></p>
+      <div class="row">
+        <button id="cancel" hidden>Cancel render</button><span class="spacer"></span
+        ><button class="primary" id="render">Render video</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
